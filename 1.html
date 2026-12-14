@@ -1,80 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-<title>JSON Converter</title>
-<style>
-body {
-text-align: center;
-font-family: Arial;
-background: lightgray;
-}
-textarea,button {
-margin: 8px;
-padding: 8px;
-}
-textarea {
-width: 80%;
-height: 120px;
-}
-button {
-background: blue;
-color: white;
-border: 0;
-}
-</style>
-</head>
-<body>
-<h2>JSON Converter</h2>
-<textarea id="data" placeholder="Enter JSON or CSV or String"></textarea><br>
+  <head>
+    <title>AJAX Methods</title>
+    <link rel="stylesheet" href="style10.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      // a) AJAX without jQuery
+      function loadText() {
+        var x = new XMLHttpRequest();
+        x.open("GET", "data.txt", true);
+        x.onload = function () {
+          document.getElementById("text1").innerHTML = x.responseText;
+        };
+        x.send();
+      }
+      // b) AJAX with jQuery
+      function loadTextJQuery() {
+        $.ajax({
+          url: "data.txt",
+          success: function (data) {
+            $("#text2").html(data);
+          },
+        });
+      }
 
-<button onclick="obj()">JSON to Object</button>
-<button onclick="date()">JSON to Date</button>
-<button onclick="csv()">JSON to CSV</button>
-<button onclick="json()">CSV to JSON</button>
-<button onclick="hash()">SHA-256 Hash</button>
-<br>
-<textarea id="output" placeholder="Output will appear here"></textarea>
-<script>
-function obj() {
-var result = JSON.parse(data.value);
-output.value = Object.entries(result)
-.map(([key, value]) => key + ": " + value)
-.join("\n");
-}
-function date() {
-result = new Date(JSON.parse(data.value).date);
-output.value = result;
-}
-function csv() {
-var x = JSON.parse(data.value);
-var s = Object.keys(x[0]).join(",") + "\n";
-x.forEach(function(a) {
-s += Object.values(a).join(",") + "\n";
-});
-output.value = s;
-}
-function json() {
-var l = data.value.trim().split("\n");
-var k = l[0].split(",");
-var x = [];
-for (var i = 1; i < l.length; i++) {
-var v = l[i].split(","), o = {};
-for (var j = 0; j < k.length; j++)
-o[k[j]] = v[j];
-x[i-1] = o;
-}
-output.value = JSON.stringify(x);
-}
+      // c) getJSON()
+      function loadJSON() {
+        $.getJSON("data.json", function (data) {
+          $("#text3").html(
+            "Name: " +
+              data.name +
+              "<br>" +
+              "Age: " +
+              data.age +
+              "<br>" +
+              "Course: " +
+              data.course,
+          );
+        });
+      }
+      // d) parseJSON()
+      function parseJSONData() {
+        var str = '{"name":"Rahul","age":20,"course":"CSE"}';
+        var data = $.parseJSON(str);
+        $("#text4").html(
+          "Name: " +
+            data.name +
+            "<br>" +
+            "Age: " +
+            data.age +
+            "<br>" +
+            "Course: " +
+            data.course,
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <div class="student-details">
+      <h3>Name: Samarth</h3>
+      <h3>USN: 1BI24CS113</h3>
+    </div>
 
-async function hash() {
-var str = data.value;
-var bytes = new TextEncoder().encode(str);
-var result = await crypto.subtle.digest('SHA-256', bytes);
-var hash = Array.from(new Uint8Array(result))
-.map(b => b.toString(16).padStart(2, '0'))
-.join('');
-output.value = "Hash: " + hash;
-}
-</script>
-</body>
+    <div class="container">
+      <h1>AJAX Methods</h1>
+      <div class="box">
+        <h2>a) AJAX without jQuery</h2>
+        <button onclick="loadText()">Load Text</button>
+        <p id="text1"></p>
+      </div>
+      <div class="box">
+        <h2>b) AJAX with jQuery</h2>
+        <button onclick="loadTextJQuery()">Load Text</button>
+        <p id="text2"></p>
+      </div>
+      <div class="box">
+        <h2>c) getJSON() Method</h2>
+        <button onclick="loadJSON()">Load JSON</button>
+        <p id="text3"></p>
+      </div>
+
+      <div class="box">
+        <h2>d) parseJSON() Method</h2>
+        <button onclick="parseJSONData()">Parse JSON</button>
+        <p id="text4"></p>
+      </div>
+    </div>
+  </body>
 </html>

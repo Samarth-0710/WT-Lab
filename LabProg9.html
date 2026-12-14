@@ -7,54 +7,85 @@
       body {
         background-color: lightgray;
         font-family: Arial;
+        text-align: center;
       }
+
+      .container {
+        width: 80%;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: white;
+        border: 2px solid black;
+        border-radius: 10px;
+      }
+
       #box {
         width: 100px;
         height: 100px;
         background-color: blue;
         position: relative;
-        margin-top: 20px;
+        margin: 20px auto;
       }
+
       button {
         padding: 8px;
         margin: 5px;
+        cursor: pointer;
+      }
+
+      input {
+        padding: 8px;
+        margin: 5px;
+      }
+
+      ul {
+        display: table;
+        margin: 10px auto;
+        text-align: left;
       }
     </style>
   </head>
-  <body>
-    <h2>jQuery Append and Animation</h2>
 
-    <!-- Paragraph -->
-    <p id="p">Hello</p>
-    <input type="text" id="text" placeholder="Enter text" />
-    <button id="add">Append</button>
-    <!-- List -->
-    <ul id="list">
-      <li>HTML</li>
-      <li>CSS</li>
-    </ul>
-    <input type="text" id="item" placeholder="Enter list item" />
-    <button id="addlist">Add List</button>
-    <br />
-    <!-- Animation -->
-    <button id="animate">Animate</button>
-    <div id="box"></div>
+  <body>
+    <h3>Name: Samarth</h3>
+    <h3>USN: 1BI24CS113</h3>
+
+    <div class="container">
+      <h2>jQuery Append and Animation</h2>
+
+      <p id="p">Hello</p>
+      <input type="text" id="text" placeholder="Enter text" />
+      <button id="add">Append</button>
+
+      <hr />
+
+      <h3>Append List</h3>
+      <ul id="list">
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+
+      <input type="text" id="item" placeholder="Enter list item" />
+      <button id="addlist">Add List</button>
+
+      <hr />
+
+      <h3>Animation</h3>
+      <button id="animate">Animate</button>
+      <div id="box"></div>
+    </div>
+
     <script>
       $(document).ready(function () {
-        // a) Append content to paragraph
         $("#add").click(function () {
           var x = $("#text").val();
           $("#p").append(" " + x);
         });
 
-        // a) Append content to list
         $("#addlist").click(function () {
           var x = $("#item").val();
           $("#list").append("<li>" + x + "</li>");
         });
-
-        // b) Animate the div
-        // c) Change background color
 
         $("#animate").click(function () {
           $("#box").animate(
